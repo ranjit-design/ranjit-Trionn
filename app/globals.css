@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    transition: filter 0.5s ease;
+    background-color: black;
+    overflow-x: hidden;
+  }
+
+  html.light-mode {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* Prevent media from being inverted */
+  html.light-mode img,
+  html.light-mode video,
+  html.light-mode canvas {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* Hide default cursor on desktop — custom cursor takes over */
+  @media (min-width: 1025px) {
+    *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
+
+  body {
+    @apply bg-black text-white overflow-x-hidden;
+  }
+
+  body::after {
+    content: "";
+    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.03];
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    filter: contrast(150%) brightness(150%);
+  }
+
+  ::selection {
+    @apply bg-white text-black;
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px currentColor;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .tr__heading__animation {
+    @apply opacity-0 translate-y-8;
+  }
+
+  .tr__heading__animation.visible {
+    @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+  }
+
+  .clip-inset-0 {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .clip-inset-full {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  @keyframes soundWave {
+    0% { height: 4px; }
+    100% { height: 16px; }
+  }
+}
